@@ -899,6 +899,26 @@ if [ -e '/Applications/Amazon Chime.app' ]; then
 fi
 
 # ====================
+# Firefox
+# ====================
+
+if [ -e '/Applications/Firefox.app' ]; then
+    # [159.0] Install a few add-ons that I want everywhere via enterprise policies
+    defaults write org.mozilla.firefox EnterprisePoliciesEnabled -bool 'true'
+
+    # - Privacy Badger
+    defaults write org.mozilla.firefox ExtensionSettings__jid1-MnnxcxisBPnSXQ@jetpack__installation_mode -string 'normal_installed'
+    defaults write org.mozilla.firefox ExtensionSettings__jid1-MnnxcxisBPnSXQ@jetpack__private_browsing -bool 'true'
+
+    # - uBlock Origin
+    defaults write org.mozilla.firefox ExtensionSettings__uBlock0@raymondhill.net__installation_mode -string 'normal_installed'
+    defaults write org.mozilla.firefox ExtensionSettings__uBlock0@raymondhill.net__private_browsing -bool 'true'
+
+    # [159.0] HACK Really hammer on `browser.ai.control.sidebarChatbot` which doesn't work via prefs.js
+    defaults write org.mozilla.firefox AIControls__SidebarChatbot__Value -string 'blocked'
+fi
+
+# ====================
 # KeePassXC
 # ====================
 
